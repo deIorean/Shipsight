@@ -1,6 +1,6 @@
-# SupplyChain Insights
+# ShipSight
 
-Delivery performance analysis on the DataCo Smart Supply Chain dataset, built with Python, SQL and an interactive Streamlit dashboard.
+ShipSight is a supply chain delivery performance analysis on the DataCo Smart Supply Chain dataset, built with Python, SQL and an interactive Streamlit dashboard.
 
 The project asks a simple business question: where and why do deliveries run late, and how much sales value is tied up in those late orders?
 
@@ -120,7 +120,7 @@ These are sales tied to late deliveries, not confirmed financial losses.
 ## Project Structure
 
 ```text
-supply-chain-analytics/
+ShipSight/
 ├── data/                  # not in the repo (see setup below)
 │   ├── raw/
 │   └── processed/
@@ -149,8 +149,8 @@ supply-chain-analytics/
 The raw data and generated files are too large for GitHub, so they are not in the repo. You rebuild them from the notebooks.
 
 ```bash
-git clone https://github.com/deIorean/supply-chain-analytics.git
-cd supply-chain-analytics
+git clone https://github.com/deIorean/ShipSight.git
+cd ShipSight
 
 python -m venv .venv
 .venv\Scripts\activate          # Windows

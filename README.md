@@ -1,51 +1,24 @@
-# 📦 SupplyChain Insights
-### Supply Chain Delivery Performance & Business Analytics
+# SupplyChain Insights
 
-An end-to-end Data Analytics project focused on analyzing supply-chain delivery performance, identifying operational patterns, and generating actionable business insights using Python, SQL, and an interactive Streamlit dashboard.
+Delivery performance analysis on the DataCo Smart Supply Chain dataset, built with Python, SQL and an interactive Streamlit dashboard.
+
+The project asks a simple business question: where and why do deliveries run late, and how much sales value is tied up in those late orders?
+
+![Dashboard overview](reports/screenshots/dashboard1.png)
 
 ---
 
-## 📌 1. Project Overview
-
-SupplyChain Insights is a data analytics project built using the DataCo Smart Supply Chain dataset.
-
-The project investigates historical supply-chain operations to understand delivery delays, compare shipping modes, evaluate regional performance, analyze product categories, and examine the sales value associated with late deliveries.
-
-The project follows an end-to-end analytics workflow, starting with data understanding and cleaning, followed by exploratory data analysis, SQL-based analysis, interactive dashboard development, and business recommendations.
-
-**The primary objective is to turn raw supply-chain data into meaningful business insights that can support operational decision-making.**
-
-## 🎯 2. Business Problem
-
-Late deliveries can affect customer satisfaction, operational efficiency, and business performance.
-
-The project investigates the following business questions:
+## Business Questions
 
 - What percentage of order-item records are delivered late?
-- Which shipping modes experience the highest late delivery rates?
-- Which geographical regions contribute the most late deliveries?
-- Which product categories have relatively high delivery delay rates?
+- Which shipping modes, regions and product categories have the highest late delivery rates?
 - How does delivery performance change over time?
-- How much sales value is associated with late delivery records?
-- What operational improvements should management investigate?
+- How much sales value is associated with late deliveries?
+- What should management investigate first?
 
-## 🎯 3. Project Objectives
+## Dataset
 
-1. Understand the structure and quality of the supply-chain dataset.
-2. Clean and preprocess the raw data for reliable analysis.
-3. Perform exploratory data analysis to identify trends and patterns.
-4. Use SQL to answer business-related analytical questions.
-5. Develop an interactive dashboard using Streamlit and Plotly.
-6. Identify important business findings and provide recommendations.
-7. Present the complete analysis in a structured and reproducible format.
-
-## 📊 4. Dataset Information
-
-**Dataset:** DataCo Smart Supply Chain Dataset
-
-**Source:** [Kaggle – DataCo Smart Supply Chain for Big Data Analysis](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis)
-
-### Dataset Overview
+**DataCo Smart Supply Chain for Big Data Analysis** ([Kaggle](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis))
 
 | Attribute | Value |
 |---|---:|
@@ -53,131 +26,47 @@ The project investigates the following business questions:
 | Original columns | 53 |
 | Unique orders | 65,752 |
 | Unique customers | 20,652 |
-| Analysis period | January 2015 – January 2018 |
+| Period | January 2015 – January 2018 |
 
-Each row represents an order-item record. An order may contain multiple items, so the number of records is different from the number of unique orders.
+Each row is an order item, not an order, so one order can appear in several rows.
 
-The analysis primarily uses the main supply-chain dataset. The accompanying description file is used as a reference for understanding dataset fields.
+## Tech Stack
 
-## 🛠️ 5. Technology Stack
+Python, Pandas, NumPy, Jupyter, SQLite, SQL, Plotly, Streamlit.
 
-| Technology | Purpose |
-|---|---|
-| Python | Data analysis and preprocessing |
-| Pandas | Data manipulation and cleaning |
-| NumPy | Numerical operations |
-| Jupyter Notebook | Exploratory analysis |
-| SQL | Business queries and analysis |
-| SQLite | Relational database |
-| Plotly | Interactive visualizations |
-| Streamlit | Interactive dashboard |
-| Git & GitHub | Version control and project sharing |
+---
 
-## 🔄 6. Project Workflow
+## What I Did
 
-### Phase 1 – Data Understanding
+**1. Data understanding.** Explored structure, data types, missing values, duplicates, delivery status and shipping modes. Confirmed the data is at order-item level.
 
-- Loaded and explored the raw dataset.
-- Examined rows, columns, and data types.
-- Identified missing values and duplicate records.
-- Examined delivery status and shipping modes.
-- Identified the order-item-level structure of the dataset.
+**2. Data cleaning.** Dropped unsuitable columns, converted dates, checked duplicates, and created a shipping delay feature from actual and scheduled shipping days. Investigated discrepancies between the supplied shipping-day values and durations derived from timestamps.
 
-### Phase 2 – Data Cleaning
+**3. Exploratory analysis.** Delivery status, shipping mode, region, product category, market, monthly trends, sales and profitability, and financial exposure from late records.
 
-- Investigated missing and irrelevant fields.
-- Removed unsuitable columns from the analytical dataset.
-- Converted date fields into appropriate datetime formats.
-- Checked duplicate records and data consistency.
-- Created a shipping delay feature using actual and scheduled shipping days.
-- Investigated discrepancies between supplied shipping-day values and timestamp-derived durations.
+**4. SQL analysis.** Loaded the cleaned data into SQLite and wrote 15 analytical queries covering KPIs, late rates excluding canceled records, shipping mode, region and category performance, monthly trends, and financial exposure.
 
-### Phase 3 – Exploratory Data Analysis (EDA)
+**5. Dashboard.** A Streamlit and Plotly app with filters for date range, market, shipping mode, region and category. It shows KPIs, delivery status, shipping mode and regional comparisons, category and sales breakdowns, monthly late delivery trends, and a filtered CSV export.
 
-Performed analysis across:
+**6. Business report.** Findings, recommendations and limitations are written up in [`reports/business_insights.md`](reports/business_insights.md).
 
-- Overall delivery status distribution.
-- Shipping mode performance.
-- Regional delivery performance.
-- Product category performance.
-- Monthly delivery trends.
-- Sales and profitability metrics.
-- Market-level performance.
-- Financial exposure associated with late records.
+---
 
-### Phase 4 – SQL Analysis
-
-Created an SQLite database and performed SQL-based analysis to investigate:
-
-- Overall business KPIs.
-- Delivery status distribution.
-- Late delivery rates excluding canceled records.
-- Shipping mode performance.
-- Regional and category-level performance.
-- Monthly delivery trends.
-- Order status and delivery status relationships.
-- Sales and profit metrics.
-- Financial exposure from late delivery records.
-- Market and region comparisons.
-
-A collection of 15 analytical SQL queries was developed.
-
-### Phase 5 – Interactive Dashboard
-
-Developed an interactive dashboard using Streamlit and Plotly.
-
-Dashboard features include:
-
-- Order date range filtering.
-- Market filtering.
-- Shipping mode filtering.
-- Region filtering.
-- Product category filtering.
-- Overall business KPIs.
-- Delivery status distribution.
-- Shipping mode comparison.
-- Regional delivery performance.
-- Product category performance.
-- Monthly late delivery trends.
-- Sales by product category.
-- Financial exposure analysis.
-- Market-level delivery performance.
-- Filtered data exploration and CSV download.
-
-### Phase 6 – Business Insights & Recommendations
-
-Prepared a business insights report based on the results of the analysis.
-
-The report includes:
-
-- Executive summary.
-- Business problem statement.
-- Delivery performance findings.
-- Shipping mode and regional analysis.
-- Product category and market analysis.
-- Financial exposure.
-- Business recommendations.
-- Analytical limitations.
-- Conclusion.
-
-## 📈 7. Key Business Findings
-
-### Overall Delivery Performance
+## Key Findings
 
 | Metric | Result |
 |---|---:|
 | Total order-item records | 180,519 |
-| Unique orders | 65,752 |
 | Late delivery records | 98,977 |
 | Non-canceled records | 172,765 |
-| Late delivery rate | 57.29% |
+| **Late delivery rate** | **57.29%** |
 | Canceled records | 7,754 |
 | Cancellation rate | 4.30% |
 | Total sales | $36,784,735.01 |
 
-The late delivery rate is calculated using non-canceled records as the denominator.
+The late delivery rate uses non-canceled records as the denominator.
 
-### Shipping Mode Performance
+**By shipping mode**
 
 | Shipping Mode | Late Delivery Rate |
 |---|---:|
@@ -186,213 +75,121 @@ The late delivery rate is calculated using non-canceled records as the denominat
 | Same Day | 47.93% |
 | Standard Class | 39.77% |
 
-First Class and Second Class show particularly high late delivery rates and deserve further operational investigation.
+**By region**
 
-### Regional Performance
+- Central Africa has the highest late delivery rate at 60.15%.
+- Central America has the highest late delivery count, at 15,518 records.
+- Canada's late delivery rate is 51.60%.
 
-- Central Africa recorded the highest regional late delivery rate at 60.15%.
-- Central America contributed the highest late delivery count, with 15,518 records.
-- Canada recorded a late delivery rate of 51.60%.
+**By product category** (highest late rates)
 
-### Product Category Performance
+- Golf Bags & Carts: 68.85%
+- Lacrosse: 62.61%
+- Pet Supplies: 61.44%
+- Cameras: 61.21%
 
-Categories with relatively high late delivery rates include:
+Small sample sizes affect some category rankings, so read them alongside record counts.
 
-- Golf Bags & Carts – 68.85%
-- Lacrosse – 62.61%
-- Pet Supplies – 61.44%
-- Cameras – 61.21%
-
-Small sample sizes should be considered when interpreting category rankings.
-
-### Financial Exposure
+**Financial exposure**
 
 | Metric | Amount |
 |---|---:|
-| Total sales | $36,784,735.01 |
 | Sales associated with late records | $20,126,395.27 |
 | Order-item value associated with late records | $18,082,555.30 |
 
-These figures represent sales and item value associated with late delivery records, not confirmed financial losses.
+These are sales tied to late deliveries, not confirmed financial losses.
 
-## 💡 8. Business Recommendations
+## Recommendations
 
-Based on the analysis, the following actions are recommended for further investigation:
+1. **Review First Class and Second Class commitments.** Compare scheduled and actual shipping durations.
+2. **Look at regions by both rate and volume.** Central Africa for rate, Central America for volume.
+3. **Prioritize categories** using late rate together with record count and sales value.
+4. **Track delivery performance regularly:** late rate, shipping delay and cancellation rate.
+5. **Measure the real financial impact** by combining delivery records with refunds, compensation, logistics costs and customer retention data.
 
-1. **Review First Class and Second Class delivery commitments:** Investigate the difference between scheduled and actual shipping durations.
-2. **Investigate regional performance:** Prioritize Central Africa based on its late rate and Central America based on its late volume.
-3. **Prioritize product categories:** Consider late delivery rates alongside record volumes and sales values.
-4. **Monitor delivery performance:** Track late delivery rates, shipping delays, and cancellation rates regularly.
-5. **Measure actual financial impact:** Combine delivery records with refunds, compensation, logistics expenses, and customer-retention data.
+---
 
-## 🖥️ 9. Interactive Dashboard
+## Dashboard
 
-The project includes an interactive Streamlit dashboard that allows users to explore supply-chain delivery performance through filters, KPIs, charts, and detailed records.
+![Shipping mode analysis](reports/screenshots/dashboard2.png)
 
-**Dashboard capabilities:**
+![Regional delivery analysis](reports/screenshots/dashboard3.png)
 
-- Interactive filters.
-- Dynamic KPI calculations.
-- Delivery status visualizations.
-- Shipping mode and regional comparisons.
-- Product category and sales analysis.
-- Monthly performance trends.
-- Filtered CSV export.
+---
 
-### Dashboard Preview
-
-Add your actual dashboard screenshots in the `reports/screenshots/` folder and update the image paths below.
-
-**Overall Dashboard**
-
-![SupplyChain Insights Dashboard](reports/screenshots/dashboard1.png)
-
-**Shipping Mode Performance**
-
-![Shipping Mode Analysis](reports/screenshots/dashboard2.png)
-
-**Regional Delivery Performance**
-
-![Regional Delivery Analysis](reports/screenshots/dashboard3.png)
-
-## 📁 10. Project Structure
+## Project Structure
 
 ```text
 supply-chain-analytics/
-│
-├── data/
+├── data/                  # not in the repo (see setup below)
 │   ├── raw/
 │   └── processed/
-│
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_data_cleaning.ipynb
-│   └── 03_exploratory_analysis.ipynb
-│
+│   ├── 03_exploratory_analysis.ipynb
+│   └── 04_sql_analysis.ipynb
 ├── sql/
 │   ├── schema.sql
 │   └── analysis_queries.sql
-│
 ├── dashboard/
 │   └── app.py
-│
 ├── reports/
 │   ├── business_insights.md
+│   ├── phase4_sql_findings.md
+│   ├── eda/                      # aggregated EDA outputs (CSV)
+│   ├── phase4_sql_results/       # results of the 15 SQL queries (CSV)
 │   └── screenshots/
-│
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-## ⚙️ 11. Installation and Setup
+## Running It Locally
 
-Follow these steps to run the project locally.
-
-### Step 1: Clone the Repository
+The raw data and generated files are too large for GitHub, so they are not in the repo. You rebuild them from the notebooks.
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Replace the placeholder with the actual repository URL.
-
-### Step 2: Navigate to the Project Folder
-
-```bash
+git clone https://github.com/deIorean/supply-chain-analytics.git
 cd supply-chain-analytics
-```
 
-### Step 3: Create a Virtual Environment
-
-```bash
 python -m venv .venv
-```
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # Mac/Linux
 
-Activate it on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-### Step 4: Install Dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Prepare the Dataset and Database
-
-Download the DataCo Smart Supply Chain dataset from Kaggle.
-
-Place the required raw dataset in:
-
-```text
-data/raw/
-```
-
-Prepare the cleaned dataset and SQLite database using the project's data preparation and SQL workflow.
-
-The dashboard expects the database at:
-
-```text
-data/processed/supply_chain.db
-```
-
-The database must contain a table named:
-
-```text
-supply_chain
-```
-
-### Step 6: Run the Dashboard
+1. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis) and place the CSV in `data/raw/` as `DataCoSupplyChainDataset.csv`.
+2. Run the notebooks in order, 01 to 04. They produce the cleaned dataset in `data/processed/` and the SQLite database the dashboard reads (`data/processed/supply_chain.db`, table `supply_chain`).
+3. Start the dashboard:
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
-The dashboard will open in your browser, normally at:
-
-```text
-http://localhost:8501
-```
-
-## ⚠️ 12. Limitations
-
-- The dataset contains historical records from January 2015 to January 2018.
-- Each row represents an order item rather than a unique order.
-- Some dataset fields contain missing values.
-- The dataset does not provide sufficient detail to identify the exact operational causes of delivery delays.
-- Observed relationships do not establish causation.
-- Sales associated with late records should not be interpreted as actual financial losses.
-- Small sample sizes can affect the reliability of some regional and product category comparisons.
-
-## 🚀 13. Future Improvements
-
-Potential extensions to this project include:
-
-- Deploying the Streamlit dashboard.
-- Integrating additional logistics and carrier datasets.
-- Investigating warehouse-level delivery performance.
-- Adding customer satisfaction and refund information.
-- Developing delivery delay prediction models.
-- Building automated performance monitoring.
-- Adding more detailed operational and financial KPIs.
-
-## 👨‍💻 14. Author
-
-**Rohan Arora**
-
-B.Tech – Computer Science and Engineering (Cybersecurity)
-
-Interested in Data Analytics, Python, SQL, Cybersecurity, and Business Intelligence.
+It opens at `http://localhost:8501`.
 
 ---
 
-## 📌 Project Summary
+## Limitations
 
-SupplyChain Insights demonstrates an end-to-end data analytics workflow using Python, SQL, and Streamlit.
+- Historical data only, January 2015 to January 2018.
+- Rows are order items, not unique orders.
+- Some fields have missing values.
+- The dataset doesn't say why a delivery was late, so causes can't be identified from it.
+- The patterns found are associations, not proof of causation.
+- Sales tied to late records are not actual losses.
+- Small sample sizes weaken some region and category comparisons.
 
-It transforms raw supply-chain records into structured analysis, interactive visualizations, and business recommendations to help investigate delivery performance and operational efficiency.
+## Future Work
 
-**Tools:** Python | Pandas | SQL | SQLite | Plotly | Streamlit
+- Deploy the dashboard.
+- Add carrier and warehouse-level data.
+- Add refund and customer satisfaction data.
+- Build a delivery delay prediction model.
+
+---
+
+## Author
+
+**Keshav** · [github.com/deIorean](https://github.com/deIorean)
